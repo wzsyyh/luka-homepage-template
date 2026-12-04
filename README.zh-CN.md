@@ -20,6 +20,7 @@
 - 极简但不单调：更重视字体、配色、留白和阅读节奏。
 - 学术场景友好：不是通用作品集拼贴，而是为个人主页内容定制。
 - 零构建成本：直接部署到 GitHub Pages 即可。
+- 可选的博客：用 Markdown 写文章，支持代码高亮和数学公式。
 - 易于复用：改少量文案和资源就能快速上线。
 - 已做好移动端适配：桌面端和手机端都能直接使用。
 
@@ -27,9 +28,11 @@
 
 | 模块 | 内容 |
 | --- | --- |
-| 个人信息 | `About Me`、头像、邮箱、社交链接 |
-| 学术时间线 | `Education`、`Experience` |
-| 展示区 | `Projects`、`Publications`、`Awards` |
+| 个人信息 | `About Me`、头像、一句话身份、社交链接、高亮提示、CV 按钮 |
+| 学术时间线 | `Education`、`Experience`（较早的经历折叠在 "Show more" 按钮后） |
+| 展示区 | 带实时 GitHub star 数的 `Projects` 卡片、带会议标签的 `Publications`、`Awards` |
+| 导航 | 随滚动高亮的侧栏章节导航，顶栏 Blog / CV 链接 |
+| 博客（可选） | 由 Markdown 生成的文章列表和文章页，支持代码高亮和数学公式 |
 | 体验细节 | 深色模式、轻量动画、响应式布局 |
 | 可替换资源 | 头像、机构 Logo、favicon、CV 链接 |
 
@@ -50,16 +53,17 @@
 通常只需要编辑这些文件：
 
 - `index.html`：页面结构与主要内容
-- `assets/css/theme-luka.css`：颜色、间距和布局
+- `assets/css/theme-luka.css`：颜色、字体、间距和布局（文件顶部的变量控制配色）
 - `assets/img/avatar.svg`：头像占位图
 - `assets/img/institution.svg`：机构 Logo 占位图
+- `_blog/posts/*.md`：博客文章（如果保留博客）
 
 ### 3. 替换资源
 
 - 头像：替换 `assets/img/avatar.svg`
 - 机构 Logo：替换 `assets/img/institution.svg`
 - favicon：替换 `assets/img/favicon.svg`
-- 简历：修改 `index.html` 中的 `Download my CV` 链接
+- 简历：把 PDF 放进 `assets/cv/`，并修改 `index.html` 中的两处 CV 链接（顶栏和 `Download my CV` 按钮）
 
 ### 4. 部署到 GitHub Pages
 
@@ -69,6 +73,31 @@
 4. 选择 `main` 和 `/ (root)`
 5. 保存并等待部署完成
 
+## 博客（可选）
+
+博客是由 Markdown 生成的一组静态页面，所以 GitHub Pages 依然不需要任何构建步骤。
+
+1. 修改 `_blog/build.py` 顶部的设置（你的名字、页面语言，以及可选的站点地址和 CV 路径）。
+2. 在 `_blog/posts/` 里新建一个 Markdown 文件。文件名就是地址：`_blog/posts/my-post.md` 会发布到 `/blog/my-post/`。
+
+   ```yaml
+   ---
+   title: My Post
+   date: 2026-03-01
+   tags: [notes]
+   description: 显示在文章列表里的一句话简介。
+   ---
+   ```
+
+3. 重新生成并提交 `blog/` 目录：
+
+   ```bash
+   pip install markdown pymdown-extensions pyyaml   # 只需一次
+   python3 _blog/build.py
+   ```
+
+不需要博客？删除 `blog/` 和 `_blog/`，再去掉 `index.html` 里指向 `blog/` 的两个链接（顶栏和侧栏图标）即可。
+
 ## 目录结构
 
 ```text
@@ -77,19 +106,25 @@
 ├── README.md
 ├── README.zh-CN.md
 ├── LICENSE.md
-└── assets
-    ├── css
-    │   ├── font_sans_serif.css
-    │   └── theme-luka.css
-    ├── cv
-    ├── img
-    └── js
-        └── scale.fix.js
+├── assets
+│   ├── css
+│   │   ├── theme-luka.css
+│   │   └── blog.css
+│   ├── cv
+│   ├── img
+│   └── js
+│       ├── theme.js
+│       └── scale.fix.js
+├── _blog              # 可选的博客：Markdown 源文件和构建脚本
+│   ├── build.py
+│   └── posts
+└── blog               # 生成的页面，不要手动修改
 ```
 
 ## 设计说明
 
-- 左侧栏默认保持顶部对齐，和原始个人主页布局一致。
+- 左侧栏默认保持顶部对齐，和原始个人主页布局一致，桌面端带章节导航。
+- 标题用衬线体、正文用无衬线体；强调色只留给链接、标签和按钮。
 - 视觉语言更偏温暖、克制，而不是炫技式装饰。
 - 模板保留了足够的学术主页结构，同时又尽量降低了个性化门槛。
 

@@ -7,3 +7,6 @@ Thumbs.db
 
 # macOS metadata
 ._*
+
+# Python
+__pycache__/

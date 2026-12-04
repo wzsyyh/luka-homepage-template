@@ -1,31 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <title>Your Name - Homepage</title>
+
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name - Homepage</title>
   <meta name="description" content="A minimal academic homepage template for researchers, students, and creators.">
   <meta name="keywords" content="academic homepage, personal website, portfolio, researcher, student">
+
+  <!-- Social preview: fill these in so links to your site get a preview card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Name">
+  <meta property="og:description" content="Your role at your institution. One line about what you work on.">
+  <meta name="twitter:card" content="summary">
+
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
   <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="assets/css/font_sans_serif.css">
   <link rel="stylesheet" href="assets/css/theme-luka.css">
 </head>
+
 <body class="theme-luka">
+
+  <!-- Top Navigation Bar -->
   <nav class="top-nav">
     <div class="nav-container">
       <div class="nav-left">
         <a href="./">Home</a>
       </div>
       <div class="nav-right">
+        <a class="nav-link" href="blog/">Blog</a>
+        <a class="nav-link" href="#" target="_blank" rel="noopener">CV</a>
         <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -34,133 +60,228 @@
   </nav>
 
   <div class="wrapper">
+    <!-- Sidebar / Header -->
     <header class="sidebar">
       <div class="profile-card">
-        <a class="image avatar">
-          <img src="assets/img/avatar.svg" alt="Profile avatar">
-        </a>
+        <a class="image avatar"><img src="assets/img/avatar.svg" alt="Profile avatar" width="200" height="200"></a>
 
         <h1 class="site-name">Your Name</h1>
-        <p class="site-email">your.email@example.com</p>
+        <!-- Optional second line, e.g. your name in another script:
+        <p class="site-name-cn">你的名字</p>
+        -->
+
+        <p class="site-tagline">
+          <span>Your Role, Your Lab or Company</span>
+          <span>Your Degree, Your University</span>
+        </p>
 
         <div class="social-icons">
-          <a href="mailto:your.email@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://scholar.google.com/" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          <a href="https://github.com/yourname" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://yourblog.example.com" title="Blog"><i class="fa-solid fa-rss"></i></a>
-        </div>
-
-        <div class="visitor-card">
-          <div class="visitor-card-title">Visitor Map</div>
-          <div class="visitor-card-body">
-            Replace this card with your own ClustrMaps image or analytics widget.
-          </div>
+          <a href="mailto:your.email@example.com" title="Email" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://scholar.google.com/" title="Google Scholar" aria-label="Google Scholar">
+            <i class="ai ai-google-scholar"></i>
+          </a>
+          <a href="https://github.com/yourname" title="GitHub" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/" title="LinkedIn" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="blog/" title="Blog" aria-label="Blog">
+            <i class="fa-solid fa-rss"></i>
+          </a>
         </div>
       </div>
+
+      <!-- Section nav: each link must match the id of a .section below -->
+      <nav class="side-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </nav>
     </header>
 
+    <!-- Main Content -->
     <section class="content">
+
+      <!-- About Me -->
       <div class="section" id="about">
         <h2 class="section-title">About Me</h2>
         <div class="section-body">
           <p>Hello! I am <strong>Your Name</strong>, a student / researcher / engineer working on topics that matter to you. This template is designed to make personal academic websites clean, readable, and easy to adapt.</p>
-          <p>You can use this section to briefly introduce your background, research interests, and current affiliations. Keep it concise and personal.</p>
-          <p><strong><a href="#" target="_blank" rel="noopener">Download my CV</a></strong> (replace this link with your resume)</p>
+
+          <p>You can use this section to briefly introduce your background, research interests, and current affiliations, with links to <a href="#">your lab</a> or to <a href="#">Prof. <strong>Advisor Name</strong></a>. Keep it concise and personal.</p>
+
+          <p class="opportunity-note"><strong>Open to collaborations:</strong> Use this highlighted note for one thing you want visitors to notice, such as what you are looking for. Reach out via <a href="mailto:your.email@example.com">email</a>.</p>
+
+          <div class="cv-row">
+            <a class="btn-cv" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Download my CV</a>
+            <span class="cv-updated">Updated: Month Year</span>
+          </div>
         </div>
       </div>
 
+      <!-- Education -->
       <div class="section" id="education">
         <h2 class="section-title">Education</h2>
         <div class="section-body">
-          <div class="card">
+          <div class="exp-list">
             <div class="experience-item">
               <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
               <div class="experience-content">
-                <p class="exp-title"><strong>Your University</strong></p>
+                <p class="exp-title">Your University</p>
                 <p class="exp-detail">B.S. / M.S. / Ph.D. in Your Major</p>
-                <p class="exp-period">2022 - 2026</p>
+                <p class="exp-period">2022 – 2026</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Experience: the first entry is always visible, the ones inside .exp-more
+           are hidden behind the "Show more" button. To show everything, move all
+           entries out of .exp-more and delete the button. -->
       <div class="section" id="experience">
         <h2 class="section-title">Experience</h2>
         <div class="section-body">
-          <div class="card timeline-item">
+          <div class="exp-list timeline collapsed" id="expList">
+
             <div class="experience-item">
               <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
               <div class="experience-content">
-                <p class="exp-title"><strong>Research Lab / Company Name</strong></p>
+                <p class="exp-title">Research Lab / Company Name</p>
                 <p class="exp-detail">Research Intern / Engineer / Assistant</p>
-                <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
-                <p class="exp-period">2025 - Present</p>
+                <p class="exp-period">2025 – Present</p>
               </div>
             </div>
+
+            <div class="exp-more" id="expMore">
+              <div class="exp-more-inner">
+
+                <div class="experience-item">
+                  <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
+                  <div class="experience-content">
+                    <p class="exp-title">Previous Institution</p>
+                    <p class="exp-detail">Research Intern / Teaching Assistant</p>
+                    <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
+                    <p class="exp-period">2024 – 2025</p>
+                  </div>
+                </div>
+
+                <div class="experience-item">
+                  <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
+                  <div class="experience-content">
+                    <p class="exp-title">Earlier Institution</p>
+                    <p class="exp-detail">Undergraduate Research Assistant</p>
+                    <p class="exp-period">2023 – 2024</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
 
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>Previous Institution</strong></p>
-                <p class="exp-detail">Research Intern / Teaching Assistant</p>
-                <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
-                <p class="exp-period">2024 - 2025</p>
-              </div>
-            </div>
-          </div>
+          <button class="exp-toggle" id="expToggle" type="button" aria-expanded="false" aria-controls="expMore">
+            <span class="exp-toggle-label">Show more</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
         </div>
       </div>
 
+      <!-- Projects: add class "featured" to make a card span the full width.
+           A star chip with data-repo="owner/repo" shows the live GitHub star count. -->
       <div class="section" id="projects">
         <h2 class="section-title">Projects</h2>
         <div class="section-body">
-          <div class="card project-card">
-            <a href="https://github.com/yourname/project-name">Project Name</a>: A short one-line summary describing what this project does and why it matters.
+          <div class="project-grid">
+
+            <div class="project-card featured">
+              <div class="project-head">
+                <a class="project-title" href="https://wzsyyh.github.io/luka-homepage-template/">Featured Project</a>
+                <a class="star-chip" href="https://github.com/wzsyyh/luka-homepage-template" target="_blank" rel="noopener" data-repo="wzsyyh/luka-homepage-template" title="GitHub repository" aria-label="Featured Project on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">A short summary describing what this project does and why it matters. The whole card links to the project page; the chip on the right links to the repository and shows its star count.</p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <a class="project-title" href="#">Project Name</a>
+                <a class="star-chip" href="https://github.com/yourname/project-name" target="_blank" rel="noopener" title="GitHub repository" aria-label="Project Name on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">One or two lines about the project, its goal, and your role in it.</p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <a class="project-title" href="#">Another Project</a>
+                <a class="star-chip" href="https://github.com/yourname/another-project" target="_blank" rel="noopener" title="GitHub repository" aria-label="Another Project on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">One or two lines about the project, its goal, and your role in it.</p>
+            </div>
+
           </div>
         </div>
       </div>
 
+      <!-- Publications -->
       <div class="section" id="publications">
         <h2 class="section-title">Publications</h2>
         <div class="section-body">
           <div class="publications">
             <ol class="bibliography">
+
               <li>
-                <div class="pub-row">
-                  <div class="pub-content">
-                    <div class="title">Paper Title Goes Here</div>
-                    <div class="author"><strong>Your Name</strong>, Coauthor A, Coauthor B</div>
-                    <div class="periodical"><em><strong>Conference / Journal / arXiv</strong></em></div>
-                    <div class="links">
-                      <a href="#">Paper</a> / <a href="#">Code</a> / <a href="#">Project</a>
-                    </div>
+                <div class="pub-content">
+                  <div class="title">Paper Title Goes Here: A Subtitle That Says What the Paper Is About</div>
+                  <div class="author"><strong>Your Name</strong>, <a href="#">Coauthor A</a>, Coauthor B, <a href="#">Advisor Name</a></div>
+                  <div class="links">
+                    <span class="venue-badge">Venue 2026</span>
+                    <a href="#"><i class="fa-solid fa-file-lines"></i>Paper</a>
+                    <a href="#"><i class="fa-solid fa-code"></i>Code</a>
+                    <a href="#"><i class="fa-solid fa-globe"></i>Project</a>
                   </div>
                 </div>
               </li>
+
+              <li>
+                <div class="pub-content">
+                  <div class="title">Another Paper Title</div>
+                  <div class="author">Coauthor A, <strong>Your Name</strong>, Coauthor B</div>
+                  <div class="links">
+                    <span class="venue-badge">arXiv</span>
+                    <a href="#"><i class="fa-solid fa-file-lines"></i>Paper</a>
+                    <a href="#"><i class="fa-solid fa-code"></i>Code</a>
+                  </div>
+                </div>
+              </li>
+
             </ol>
           </div>
         </div>
       </div>
 
+      <!-- Awards -->
       <div class="section" id="awards">
         <h2 class="section-title">Awards</h2>
         <div class="section-body">
           <div class="awards-grid">
             <div class="award-item">
               <span class="award-icon">🏅</span>
-              <div class="award-text"><strong>Award Name</strong></div>
+              <div class="award-text"><strong><a href="#">Competition</a>: Award Name</strong></div>
             </div>
             <div class="award-item">
               <span class="award-icon">🥇</span>
-              <div class="award-text"><strong>Competition / Scholarship / Honor</strong></div>
+              <div class="award-text"><strong>Scholarship / Honor (Year)</strong></div>
             </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <footer class="site-footer">
@@ -173,29 +294,13 @@
   </div>
 
   <script src="assets/js/scale.fix.js"></script>
+  <script src="assets/js/theme.js"></script>
   <script>
     (function() {
-      const themeToggle = document.getElementById('themeToggle');
-      const icon = themeToggle.querySelector('i');
-
-      function setTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        icon.classList.toggle('fa-sun', isDark);
-        icon.classList.toggle('fa-moon', !isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      }
-
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
-
-      themeToggle.addEventListener('click', function() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        setTheme(!isDark);
-      });
-
+      // Intersection Observer for fade-in animations
+      const sections = document.querySelectorAll('.section');
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function(entries) {
+        var observer = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
@@ -204,15 +309,87 @@
           });
         }, { threshold: 0.1 });
 
-        document.querySelectorAll('.section').forEach(function(el) {
+        sections.forEach(function(el) {
           observer.observe(el);
         });
       } else {
-        document.querySelectorAll('.section').forEach(function(el) {
+        sections.forEach(function(el) {
           el.classList.add('visible');
         });
       }
+
+      // Experience: only the latest entry is shown until expanded
+      const expList = document.getElementById('expList');
+      const expToggle = document.getElementById('expToggle');
+      if (expList && expToggle) {
+        const expLabel = expToggle.querySelector('.exp-toggle-label');
+        const expHiddenCount = expList.querySelectorAll('.exp-more .experience-item').length;
+
+        function setExpanded(expanded) {
+          expList.classList.toggle('collapsed', !expanded);
+          expToggle.setAttribute('aria-expanded', expanded);
+          expLabel.textContent = expanded ? 'Show less' : 'Show ' + expHiddenCount + ' more';
+        }
+
+        setExpanded(false);
+        expToggle.addEventListener('click', () => {
+          setExpanded(expList.classList.contains('collapsed'));
+        });
+      }
+
+      // Sidebar nav: highlight the section currently being read
+      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+
+      function updateActiveNav() {
+        ticking = false;
+        let current = 0;
+        navTargets.forEach((el, i) => {
+          if (el && el.getBoundingClientRect().top <= 140) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = navTargets.length - 1;
+        }
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+
+      // GitHub star counts; the chip stays a plain GitHub link if the lookup fails
+      document.querySelectorAll('.star-chip[data-repo]').forEach((chip) => {
+        const key = 'stars:' + chip.dataset.repo;
+
+        function show(value) {
+          chip.querySelector('.star-num').textContent = value;
+          chip.querySelector('.star-count').hidden = false;
+        }
+
+        let cached = null;
+        try { cached = sessionStorage.getItem(key); } catch (e) {}
+        if (cached) {
+          show(cached);
+          return;
+        }
+
+        fetch('https://img.shields.io/github/stars/' + chip.dataset.repo + '.json')
+          .then((res) => res.ok ? res.json() : Promise.reject())
+          .then((data) => {
+            if (!/^[\d.]+k?$/i.test(data.value)) return;
+            show(data.value);
+            try { sessionStorage.setItem(key, data.value); } catch (e) {}
+          })
+          .catch(() => {});
+      });
     })();
   </script>
+
 </body>
+
 </html>
