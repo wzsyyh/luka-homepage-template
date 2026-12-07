@@ -202,10 +202,19 @@ body.theme-luka .sidebar {
   top: 60px; /* room for the top bar */
   height: calc(100vh - 60px);
   overflow-y: auto;
+  scrollbar-width: none;
   text-align: center;
   box-sizing: border-box;
-  padding: 52px 0 24px;
+  /* The sidebar needs about 824px of window height. On shorter windows the
+     shortfall is spread over the avatar and the spacing, so the sidebar
+     always fits on one screen and never scrolls on its own. */
+  --sidebar-squeeze: clamp(0px, 824px - 100vh, 170px);
+  padding: calc(52px - var(--sidebar-squeeze) * 0.2) 0 calc(24px - var(--sidebar-squeeze) * 0.08);
   z-index: 100;
+}
+
+body.theme-luka .sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 body.theme-luka .profile-card {
@@ -214,13 +223,13 @@ body.theme-luka .profile-card {
 }
 
 body.theme-luka .image.avatar {
-  margin: 0 auto 26px;
+  margin: 0 auto calc(26px - var(--sidebar-squeeze) * 0.07);
   display: block;
 }
 
 body.theme-luka .image.avatar img {
-  width: 200px;
-  height: 200px;
+  width: calc(200px - var(--sidebar-squeeze) * 0.5);
+  height: calc(200px - var(--sidebar-squeeze) * 0.5);
   border-radius: 50%;
   display: block;
   margin: 0 auto;
@@ -299,8 +308,8 @@ body.theme-luka .side-nav {
   flex-direction: column;
   gap: 2px;
   width: 176px;
-  margin: 30px auto 0;
-  padding-top: 22px;
+  margin: calc(30px - var(--sidebar-squeeze) * 0.09) auto 0;
+  padding-top: calc(22px - var(--sidebar-squeeze) * 0.06);
   border-top: 1px solid var(--luka-hairline);
 }
 
@@ -822,23 +831,15 @@ body.theme-luka .template-credit {
 }
 
 /* --- Responsive --- */
-@media (max-height: 760px) and (min-width: 1081px) {
+/* On very short windows the section nav is dropped and the remaining
+   height goes to the avatar and profile. */
+@media (max-height: 653px) and (min-width: 1081px) {
   body.theme-luka .sidebar {
-    padding-top: 32px;
-  }
-
-  body.theme-luka .image.avatar {
-    margin-bottom: 18px;
-  }
-
-  body.theme-luka .image.avatar img {
-    width: 140px;
-    height: 140px;
+    --sidebar-squeeze: clamp(0px, (550px - 100vh) * 1.18, 170px);
   }
 
   body.theme-luka .side-nav {
-    margin-top: 20px;
-    padding-top: 14px;
+    display: none;
   }
 }
 
@@ -856,6 +857,7 @@ body.theme-luka .template-credit {
   }
 
   body.theme-luka .sidebar {
+    --sidebar-squeeze: 0px;
     width: 100%;
     position: static;
     height: auto;
